@@ -1,0 +1,14 @@
+# 2279 - echo
+# Read all input and output exactly the same
+# Halt when we encounter 0 (EOF)
+
+# Set up halt flag at mem[256+0]
+B<256
+[B]<1      # mem[256] = 1, will halt when A=0
+
+# Main loop (repeats due to program looping)
+A<I        # Read a character
+C<B
+D<[C+A]    # D = mem[256+A], D=1 only if A=0
+Z<D        # Halt if A is 0
+O<A        # Output character

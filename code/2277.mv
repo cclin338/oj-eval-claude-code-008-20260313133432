@@ -1,0 +1,22 @@
+# 2277 - if else
+# Read two chars, output '1' if same, '0' if different
+
+A<I        # Read first char
+B<I        # Read second char
+
+# Strategy: Write 1 at position 256+A, read from 256+B
+# If A==B, we get 1, else 0 (memory is initialized to 0)
+E<256
+F<E
+[F+A]<1    # mem[256+A] = 1
+G<E
+H<[G+B]    # H = mem[256+B], H is 1 if A==B, 0 otherwise
+
+# Convert H (0 or 1) to '0' (48) or '1' (49)
+# Set up lookup: mem[0] = 48, mem[1] = 49
+[0]<48
+[1]<49
+K<[H]      # K = mem[H] = '0' if H=0, '1' if H=1
+O<K        # Output
+Z<1        # Halt
+
